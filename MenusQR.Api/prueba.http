@@ -1,0 +1,10 @@
+@host = http://localhost:5062
+
+### Crear producto
+POST {{host}}/api/productos
+Content-Type: application/json
+
+{ "nombre": "Café", "precioCentavos": 250000 }
+
+### Listar productos
+GET {{host}}/api/productos
