@@ -5,4 +5,5 @@ public interface IProductoRepositorio
     Task<long> CrearAsync(Producto p, CancellationToken ct);
     Task<bool> ActualizarAsync(Producto p, CancellationToken ct);
     Task<bool> DesactivarAsync(long id, CancellationToken ct);
+    Task<ResultadoEliminar> EliminarAsync(long id, CancellationToken ct);
 }

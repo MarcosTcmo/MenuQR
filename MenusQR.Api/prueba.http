@@ -1,5 +1,5 @@
 @host = http://localhost:5062
-
+@id = 4
 ### Crear producto
 POST {{host}}/api/productos
 Content-Type: application/json
@@ -8,3 +8,17 @@ Content-Type: application/json
 
 ### Listar productos
 GET {{host}}/api/productos
+
+### Listar 1 producto
+GET {{host}}/api/productos/{{"id"}}
+
+### Modificar 1 producto
+PUT {{host}}/api/productos/{{"id"}}
+Content-Type: application/json
+
+{ "nombre": "Café Latte", "precioCentavos": 300000 }
+
+### Eliminar 1 producto
+DELETE {{host}}/api/productos/{{id}}
+### Eliminar 1 producto de forma definitiva
+DELETE {{host}}/api/productos/4/definitivo

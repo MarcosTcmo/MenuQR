@@ -1,0 +1,1 @@
+public enum ResultadoEliminar { Eliminado, NoExiste, EnUso }

@@ -31,6 +31,19 @@ public sealed class ProductosController(IProductoRepositorio repo) : ControllerB
     public async Task<IActionResult> Desactivar(long id, CancellationToken ct)
         => await repo.DesactivarAsync(id, ct) ? NoContent() : NotFound();
 
+    [HttpDelete("{id:long}/definitivo")]
+public async Task<IActionResult> Eliminar(long id, CancellationToken ct)
+    => await repo.EliminarAsync(id, ct) switch
+    {
+        ResultadoEliminar.Eliminado => NoContent(),
+        ResultadoEliminar.NoExiste => NotFound(),
+        _ => Conflict(new ProblemDetails
+        {
+            Title = "Producto en uso",
+            Detail = "Tiene pedidos o movimientos de stock asociados. Desactivalo en lugar de eliminarlo."
+        })
+    };
+
     private static Producto Convertir(long id, ProductoRequest r, bool activo) => new(
         id, r.CategoriaId, r.Nombre, r.Descripcion, r.PrecioCentavos, r.ImagenUrl, r.Stock, activo);
 }

@@ -72,6 +72,24 @@ public sealed class ProductoRepositorio(IConexionFactory fabrica) : IProductoRep
         cmd.Parameters.AddWithValue("img", Db(p.ImagenUrl));
         cmd.Parameters.AddWithValue("stock", Db(p.Stock));
     }
+    public async Task<ResultadoEliminar> EliminarAsync(long id, CancellationToken ct)
+{
+    await using var con = fabrica.Crear();
+    await con.OpenAsync(ct);
+    await using var cmd = new NpgsqlCommand("delete from producto where id = @id", con);
+    cmd.Parameters.AddWithValue("id", id);
+
+    try
+    {
+        return await cmd.ExecuteNonQueryAsync(ct) == 1
+            ? ResultadoEliminar.Eliminado
+            : ResultadoEliminar.NoExiste;
+    }
+    catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.ForeignKeyViolation)
+    {
+        return ResultadoEliminar.EnUso;
+    }
+}
 
     // AddWithValue con null lanza excepción; en SQL el "nulo" se manda como DBNull.
     private static object Db(object? valor) => valor ?? DBNull.Value;
